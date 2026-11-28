@@ -293,8 +293,22 @@ def publish_post_now(post_id, force_now=True):
 
     # 1. YouTube (skip if already published!)
     if "youtube" in platforms:
-        if results.get("youtube", {}).get("status") == "published":
+        yt_res = results.get("youtube", {})
+        if yt_res.get("status") == "published":
             print(f"[*] Skipping YouTube for '{post['title']}' (already published).")
+        elif force_now and yt_res.get("cloud_scheduled") and yt_res.get("id"):
+            # Already uploaded to YouTube as scheduled/private -> flip to public immediately without re-upload
+            try:
+                with open(YOUTUBE_TOKEN_FILE, "r", encoding="utf-8") as f:
+                    creds = Credentials.from_authorized_user_info(json.load(f))
+                service = build("youtube", "v3", credentials=creds)
+                service.videos().update(part="status", body={"id": yt_res["id"], "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}).execute()
+                results["youtube"]["status"] = "published"
+                results["youtube"]["error"] = None
+            except Exception as e:
+                results["youtube"]["status"] = "failed"
+                results["youtube"]["error"] = str(e)
+                errors.append(f"YouTube: {e}")
         else:
             ok, res = publish_to_youtube(post, force_now=force_now)
             if ok:
@@ -307,8 +321,22 @@ def publish_post_now(post_id, force_now=True):
 
     # 2. Facebook (skip if already published!)
     if "facebook" in platforms:
-        if results.get("facebook", {}).get("status") == "published":
+        fb_res = results.get("facebook", {})
+        if fb_res.get("status") == "published":
             print(f"[*] Skipping Facebook for '{post['title']}' (already published).")
+        elif force_now and fb_res.get("cloud_scheduled") and fb_res.get("id"):
+            # Already uploaded to Facebook as scheduled -> publish immediately without re-upload
+            try:
+                fin_res = requests.post(f"https://graph.facebook.com/v21.0/{fb_res['id']}", data={"video_state": "PUBLISHED", "access_token": FB_ACCESS_TOKEN}, timeout=15).json()
+                if fin_res.get("success", False):
+                    results["facebook"]["status"] = "published"
+                    results["facebook"]["error"] = None
+                else:
+                    raise Exception(str(fin_res))
+            except Exception as e:
+                results["facebook"]["status"] = "failed"
+                results["facebook"]["error"] = str(e)
+                errors.append(f"Facebook: {e}")
         else:
             ok, res = publish_to_facebook(post, force_now=force_now)
             if ok:
@@ -333,6 +361,88 @@ def publish_post_now(post_id, force_now=True):
 
     return (final_status == "published"), ("; ".join(errors) if errors else "Published successfully")
 
+def cloud_schedule_post(post_id):
+    """Pre-uploads a scheduled post directly to YouTube & Facebook servers so PC can be turned off."""
+    post = database.get_post_by_id(post_id)
+    if not post or post.get("status") != "scheduled":
+        return
+
+    platforms = post.get("platforms") or ["youtube"]
+    results = post.get("results") or {}
+    errors = []
+    sched_epoch = int(post.get("scheduled_epoch") or 0)
+    now_ts = time.time()
+
+    if "youtube" in platforms and results.get("youtube", {}).get("status") not in ("published", "scheduled"):
+        ok, res = publish_to_youtube(post, force_now=False)
+        if ok:
+            results["youtube"] = {"status": "scheduled", "cloud_scheduled": True, "id": res["id"], "url": res["url"], "error": None}
+        else:
+            results["youtube"] = {"status": "failed", "cloud_scheduled": False, "id": None, "url": None, "error": str(res)}
+            errors.append(f"YouTube: {res}")
+
+    if "facebook" in platforms and results.get("facebook", {}).get("status") not in ("published", "scheduled"):
+        if sched_epoch > (now_ts + 28 * 86400):
+            err_msg = "Schedule > 28 days (Facebook max cloud schedule is 28 days)"
+            results["facebook"] = {"status": "failed", "cloud_scheduled": False, "id": None, "url": None, "error": err_msg}
+            errors.append(f"Facebook: {err_msg}")
+        else:
+            ok, res = publish_to_facebook(post, force_now=False)
+            if ok:
+                results["facebook"] = {"status": "scheduled", "cloud_scheduled": True, "id": res["id"], "url": res["url"], "error": None}
+            else:
+                results["facebook"] = {"status": "failed", "cloud_scheduled": False, "id": None, "url": None, "error": str(res)}
+                errors.append(f"Facebook: {res}")
+
+    any_ok = any(results.get(p, {}).get("status") in ("scheduled", "published") for p in platforms)
+    database.update_post(post_id, {
+        "status": "scheduled" if any_ok else "failed",
+        "results": results,
+        "last_error": "; ".join(errors) if errors else ""
+    })
+    if any_ok:
+        database.add_notification("success", "Cloud Scheduled", f'"{post["title"]}" uploaded to cloud servers — PC can be turned off!')
+
+def sync_cloud_schedule_update(post_id):
+    """Updates title/description/tags/schedule time on YouTube & Facebook servers when a scheduled post is edited."""
+    post = database.get_post_by_id(post_id)
+    if not post:
+        return
+    results = post.get("results") or {}
+    yt_id = results.get("youtube", {}).get("id")
+    if yt_id and YOUTUBE_AVAILABLE and YOUTUBE_TOKEN_FILE.exists():
+        try:
+            with open(YOUTUBE_TOKEN_FILE, "r", encoding="utf-8") as f:
+                creds = Credentials.from_authorized_user_info(json.load(f))
+            service = build("youtube", "v3", credentials=creds)
+            body = {
+                "id": yt_id,
+                "snippet": {
+                    "title": (post["title"] or "Video")[:100],
+                    "description": post.get("description", ""),
+                    "tags": post.get("tags") or [],
+                    "categoryId": "22"
+                },
+                "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+            }
+            if post.get("scheduled_epoch") and post["scheduled_epoch"] > time.time() + 300:
+                dt = datetime.datetime.fromtimestamp(post["scheduled_epoch"], tz=datetime.timezone.utc)
+                body["status"]["publishAt"] = dt.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            service.videos().update(part="snippet,status", body=body).execute()
+        except Exception as e:
+            print(f"[!] YouTube cloud update error: {e}")
+
+    fb_id = results.get("facebook", {}).get("id")
+    if fb_id and FB_ACCESS_TOKEN:
+        try:
+            upd = {"description": f"{post['title']}\n\n{post.get('description', '')}", "access_token": FB_ACCESS_TOKEN}
+            sched_epoch = int(post.get("scheduled_epoch") or 0)
+            if (time.time() + 1200) <= sched_epoch <= (time.time() + 28 * 86400):
+                upd["scheduled_publish_time"] = str(sched_epoch)
+            requests.post(f"https://graph.facebook.com/v21.0/{fb_id}", data=upd, timeout=15)
+        except Exception as e:
+            print(f"[!] Facebook cloud update error: {e}")
+
 # ==========================================================
 # BACKGROUND AUTO-SCHEDULER THREAD
 # ==========================================================
@@ -347,9 +457,17 @@ def scheduler_worker():
             for post in posts:
                 sched_epoch = post.get("scheduled_epoch")
                 if sched_epoch and sched_epoch <= now:
-                    print(f"[⏰] Post '{post['title']}' (ID: {post['id']}) is due! Publishing...")
-                    database.add_notification("info", "Scheduled Post Triggered", f'Publishing "{post["title"]}"...')
-                    publish_post_now(post["id"])
+                    res = post.get("results") or {}
+                    plats = post.get("platforms") or []
+                    all_cloud = all(res.get(p, {}).get("cloud_scheduled") and res.get(p, {}).get("status") == "scheduled" for p in plats)
+                    if all_cloud:
+                        for p in plats:
+                            res[p]["status"] = "published"
+                        database.update_post(post["id"], {"status": "published", "results": res, "published_at": now})
+                    else:
+                        print(f"[⏰] Post '{post['title']}' (ID: {post['id']}) is due! Publishing...")
+                        database.add_notification("info", "Scheduled Post Triggered", f'Publishing "{post["title"]}"...')
+                        publish_post_now(post["id"], force_now=False)
         except Exception as e:
             print(f"[!] Scheduler error: {e}")
         time.sleep(20)

@@ -410,6 +410,8 @@ def manage_posts():
                     "error": f"⚠️ Warning: This video is already {dup['status']}!"
                 }), 409
         post = database.create_post(data)
+        if post.get("status") == "scheduled" and data.get("cloud_schedule", True):
+            threading.Thread(target=publisher_engine.cloud_schedule_post, args=(post["id"],), daemon=True).start()
         return jsonify({"success": True, "post": post})
     else:
         status = request.args.get("status", "all")
@@ -429,6 +431,8 @@ def single_post(post_id):
         post = database.update_post(post_id, data)
         if not post:
             return jsonify({"success": False, "error": "Post not found"}), 404
+        if post.get("status") == "scheduled":
+            threading.Thread(target=publisher_engine.sync_cloud_schedule_update, args=(post["id"],), daemon=True).start()
         return jsonify({"success": True, "post": post})
 
     elif request.method == "DELETE":
@@ -537,6 +541,15 @@ def bulk_create_posts():
             "skipped_count": len(skipped_duplicates),
             "error": f"⚠️ All {len(skipped_duplicates)} selected video(s) are already uploaded or scheduled!"
         }), 409
+
+    if publish_mode == "scheduled" and data.get("cloud_schedule", True) and created_posts:
+        def _cloud_batch_worker(pids):
+            for pid in pids:
+                try:
+                    publisher_engine.cloud_schedule_post(pid)
+                except Exception as ex:
+                    print(f"[!] Bulk cloud schedule error for {pid}: {ex}")
+        threading.Thread(target=_cloud_batch_worker, args=([p["id"] for p in created_posts],), daemon=True).start()
 
     database.add_notification("success", "Bulk Upload Queued", f"Queued {len(created_posts)} video(s) for {', '.join(platforms)}")
     return jsonify({

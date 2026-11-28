@@ -39,24 +39,28 @@ function getPlatformBadges(platforms = [], results = {}) {
   let html = `<div style="display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;">`;
   if (isYT) {
     const ytRes = results.youtube || {};
-    const ytStateIcon = ytRes.status === "published" ? " ✅" : (ytRes.status === "failed" ? " ❌" : "");
+    const ytStateIcon = ytRes.status === "published" ? " ✅" : (ytRes.status === "failed" ? " ❌" : (ytRes.cloud_scheduled ? " ☁️" : ""));
     const ytTitle = ytRes.status === "failed"
       ? `YouTube Failed: ${ytRes.error || "Unknown error"}`
-      : (ytRes.url ? `Published on YouTube: ${ytRes.url}` : "YouTube Channel: 33J5 Rajan Prasaila Yadav");
+      : (ytRes.cloud_scheduled && ytRes.status === "scheduled"
+        ? `Cloud Scheduled on YouTube (PC can be off): ${ytRes.url}`
+        : (ytRes.url ? `Published on YouTube: ${ytRes.url}` : "YouTube Channel: 33J5 Rajan Prasaila Yadav"));
     const ytTag = ytRes.url ? "a" : "span";
     const ytHref = ytRes.url ? `href="${escapeHtml(ytRes.url)}" target="_blank"` : "";
-    const ytBorder = ytRes.status === "failed" ? "rgba(239,68,68,0.6)" : "rgba(255,0,0,0.3)";
+    const ytBorder = ytRes.status === "failed" ? "rgba(239,68,68,0.6)" : (ytRes.cloud_scheduled ? "rgba(139,92,246,0.5)" : "rgba(255,0,0,0.3)");
     html += `<${ytTag} ${ytHref} title="${escapeHtml(ytTitle)}" style="display:inline-flex; align-items:center; gap:5px; padding: 4px 9px; border-radius: 12px; background: rgba(255,0,0,0.1); border: 1px solid ${ytBorder}; font-size:11.5px; font-weight:600; color:#fff; white-space:nowrap; flex-shrink:0; text-decoration:none;">${ICONS.youtube} <span>33J5${ytStateIcon}</span></${ytTag}>`;
   }
   if (isFB) {
     const fbRes = results.facebook || {};
-    const fbStateIcon = fbRes.status === "published" ? " ✅" : (fbRes.status === "failed" ? " ❌" : "");
+    const fbStateIcon = fbRes.status === "published" ? " ✅" : (fbRes.status === "failed" ? " ❌" : (fbRes.cloud_scheduled ? " ☁️" : ""));
     const fbTitle = fbRes.status === "failed"
       ? `Facebook Failed: ${fbRes.error || "Unknown error"}`
-      : (fbRes.url ? `Published on Facebook: ${fbRes.url}` : "Facebook Page: Movie Real (Page ID: 1454914534367898)");
+      : (fbRes.cloud_scheduled && fbRes.status === "scheduled"
+        ? `Cloud Scheduled on Facebook (PC can be off): ${fbRes.url}`
+        : (fbRes.url ? `Published on Facebook: ${fbRes.url}` : "Facebook Page: Movie Real (Page ID: 1454914534367898)"));
     const fbTag = fbRes.url ? "a" : "span";
     const fbHref = fbRes.url ? `href="${escapeHtml(fbRes.url)}" target="_blank"` : "";
-    const fbBorder = fbRes.status === "failed" ? "rgba(239,68,68,0.6)" : "rgba(24,119,242,0.3)";
+    const fbBorder = fbRes.status === "failed" ? "rgba(239,68,68,0.6)" : (fbRes.cloud_scheduled ? "rgba(139,92,246,0.5)" : "rgba(24,119,242,0.3)");
     html += `<${fbTag} ${fbHref} title="${escapeHtml(fbTitle)}" style="display:inline-flex; align-items:center; gap:5px; padding: 4px 9px; border-radius: 12px; background: rgba(24,119,242,0.1); border: 1px solid ${fbBorder}; font-size:11.5px; font-weight:600; color:#fff; white-space:nowrap; flex-shrink:0; text-decoration:none;">${ICONS.facebook} <span>Movie Real${fbStateIcon}</span></${fbTag}>`;
   }
   html += `</div>`;
@@ -996,9 +1000,13 @@ function renderMyPosts(filter = "all") {
     if (ytFailed) failNotes.push("YT Failed");
     if (fbFailed) failNotes.push("FB Failed");
     const errTip = p.last_error || (p.results?.facebook?.error || p.results?.youtube?.error || "");
+    const isCloudSched = p.status === "scheduled" && (p.results?.youtube?.cloud_scheduled || p.results?.facebook?.cloud_scheduled);
+    const cloudBadgeHtml = isCloudSched
+      ? `<div style="font-size: 10px; color: #a78bfa; margin-top: 4px;" title="Uploaded to cloud server — PC can be turned off">☁️ Cloud Scheduled</div>`
+      : "";
     const failBadgeHtml = failNotes.length > 0
       ? `<div title="${escapeHtml(errTip)}" style="font-size: 10px; color: #f87171; margin-top: 4px; cursor: help;">⚠️ ${failNotes.join(" • ")}</div>`
-      : (p.status === "failed" && p.last_error ? `<div title="${escapeHtml(p.last_error)}" style="font-size: 10px; color: #f87171; margin-top: 4px; cursor: help;">⚠️ Error (hover)</div>` : "");
+      : (p.status === "failed" && p.last_error ? `<div title="${escapeHtml(p.last_error)}" style="font-size: 10px; color: #f87171; margin-top: 4px; cursor: help;">⚠️ Error (hover)</div>` : cloudBadgeHtml);
 
     return `
       <tr>
