@@ -1,0 +1,743 @@
+/* MediaGrabber Pro - Extension Popup Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  overflow-x: hidden;
+}
+
+.mgp-popup-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.mgp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 12px;
+}
+
+.mgp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mgp-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.mgp-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.mgp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.status-dot.offline {
+  background-color: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+.mgp-icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.mgp-icon-btn:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+/* Cards */
+.mgp-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* Quick Download */
+.mgp-input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mgp-input-group input {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #f1f5f9;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.mgp-input-group input:focus {
+  border-color: #10b981;
+}
+
+.mgp-mini-btn {
+  background: #334155;
+  border: 1px solid #475569;
+  color: #f8fafc;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.mgp-mini-btn:hover {
+  background: #475569;
+}
+
+.mgp-controls-row {
+  display: flex;
+  gap: 8px;
+}
+
+.mgp-controls-row select {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #f8fafc;
+  font-size: 11.5px;
+  padding: 8px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.mgp-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+  transition: opacity 0.2s;
+}
+
+.mgp-btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Custom Download Folder Chooser */
+.mgp-folder-section {
+  background: #172033;
+  border: 1px solid #2d3b55;
+  padding: 10px 12px;
+}
+
+.mgp-folder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mgp-folder-label {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.mgp-folder-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mgp-folder-input-row input {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #3b82f6;
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  outline: none;
+  font-family: monospace;
+  min-width: 0;
+}
+
+.mgp-folder-input-row input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.mgp-btn-save-folder {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mgp-btn-save-folder:hover {
+  background: #10b981;
+}
+
+/* Visual Folder Explorer Drawer */
+.mgp-folder-modal {
+  margin-top: 10px;
+  background: #0f172a;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.mgp-folder-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 5px;
+}
+
+.mgp-icon-btn-sm {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.mgp-icon-btn-sm:hover {
+  color: #f8fafc;
+}
+
+.mgp-shortcuts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mgp-shortcut-chip {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mgp-shortcut-chip:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.mgp-cur-path-bar {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #a5f3fc;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.mgp-folder-items-container {
+  max-height: 130px;
+  overflow-y: auto;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  background: #131d33;
+  display: flex;
+  flex-direction: column;
+}
+
+.mgp-folder-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  color: #e2e8f0;
+  cursor: pointer;
+  border-bottom: 1px solid #1e293b;
+  user-select: none;
+}
+
+.mgp-folder-item:hover {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.mgp-folder-item-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.mgp-folder-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mgp-folder-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mgp-btn-confirm-folder {
+  flex: 1;
+  font-size: 11px;
+  padding: 6px 12px;
+}
+
+.mgp-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mgp-folder-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.mgp-folder-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mgp-folder-path {
+  font-size: 11.5px;
+  color: #38bdf8;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+
+.mgp-btn-browse {
+  background: #1e3a8a;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 6px 10px;
+  flex-shrink: 0;
+}
+
+.mgp-btn-browse:hover {
+  background: #2563eb;
+}
+
+/* Settings Pane */
+.mgp-settings-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #172033;
+}
+
+.mgp-setting-field label {
+  font-size: 11px;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.mgp-setting-field input, .mgp-setting-field select {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+.mgp-btn-save {
+  margin-top: 4px;
+  align-self: flex-end;
+  background: #10b981;
+  border: none;
+  font-weight: 600;
+}
+
+/* Queue Section */
+.mgp-queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mgp-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.mgp-text-btn {
+  background: transparent;
+  border: none;
+  color: #38bdf8;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mgp-text-btn:hover {
+  text-decoration: underline;
+}
+
+.mgp-queue-list {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mgp-task-item {
+  background: #0f172a;
+  border: 1px solid #2a374d;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.mgp-task-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+}
+
+.mgp-task-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+  color: #e2e8f0;
+}
+
+.mgp-task-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.mgp-task-badge.queued { background: #475569; color: #f1f5f9; }
+.mgp-task-badge.downloading { background: #0284c7; color: #f0f9ff; }
+.mgp-task-badge.completed { background: #059669; color: #ecfdf5; }
+.mgp-task-badge.failed { background: #dc2626; color: #fef2f2; }
+
+.mgp-progress-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.mgp-progress-bar-fill {
+  height: 100%;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+
+.mgp-task-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.mgp-empty-state {
+  text-align: center;
+  color: #64748b;
+  font-size: 11.5px;
+  padding: 16px 0;
+}
+
+/* Offline Banner */
+.mgp-offline-banner {
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mgp-offline-banner code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+/* Playlist / Batch Banner & Modal */
+.mgp-playlist-detected-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.15));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.mgp-pl-icon {
+  font-size: 14px;
+}
+
+.mgp-pl-text {
+  font-size: 11px;
+  color: #38bdf8;
+  font-weight: 600;
+  flex: 1;
+}
+
+.mgp-btn-batch {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+}
+
+.mgp-btn-batch:hover {
+  background: linear-gradient(135deg, #0369a1, #1d4ed8);
+}
+
+.mgp-batch-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.5);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+}
+
+.mgp-batch-item-row:hover {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.mgp-batch-item-thumb {
+  width: 44px;
+  height: 25px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #000;
+}
+
+.mgp-batch-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mgp-batch-item-title {
+  font-size: 11px;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.mgp-batch-item-duration {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* Bulk & Single Queue Controls */
+.mgp-bulk-queue-bar {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.mgp-q-action-btn {
+  flex: 1;
+  min-width: 72px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 6px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.mgp-q-action-btn:hover {
+  background: #1e293b;
+}
+
+.mgp-q-action-btn.pause:hover { border-color: #f59e0b; color: #fbbf24; }
+.mgp-q-action-btn.resume:hover { border-color: #10b981; color: #34d399; }
+.mgp-q-action-btn.cancel:hover { border-color: #f97316; color: #fb923c; }
+.mgp-q-action-btn.delete { border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+.mgp-q-action-btn.delete:hover { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fecaca; }
+
+.mgp-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mgp-task-icon-btn {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  border-radius: 4px;
+  font-size: 10px;
+  padding: 2px 5px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.mgp-task-icon-btn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.mgp-task-icon-btn.danger:hover {
+  background: #991b1b;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.mgp-task-badge.paused { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.mgp-task-badge.cancelled { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+
+/* Queue vs Downloaded Tabs */
+.mgp-tabs-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mgp-tab-btn {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mgp-tab-btn:hover {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.mgp-tab-btn.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.18));
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+/* Small Green Completion Tick */
+.mgp-done-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4);
+}
+
+.mgp-queue-list {
+  max-height: 290px;
+}

@@ -1,0 +1,66 @@
+# ==========================================================
+# Secrets, API Keys, OAuth Tokens & Cookies (NEVER COMMIT!)
+# ==========================================================
+.env
+.env.*
+!.env.example
+youtube_token.json
+client_secret*.json
+*token*.json
+cookies.txt
+**/cookies.txt
+
+# ==========================================================
+# Local Databases, Runtime Configs & Logs
+# ==========================================================
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+db/posts_db.json
+MediaGrabberPro/server/posts_db.json
+config.json
+backend/config.json
+MediaGrabberPro/server/config.json
+*.log
+
+# ==========================================================
+# Downloaded / Uploaded / Rendered Media & Thumbnails
+# ==========================================================
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.part
+*.ytdl
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/thumbnails/*
+!backend/thumbnails/.gitkeep
+MediaGrabberPro/server/uploads/*
+MediaGrabberPro/server/thumbnails/*
+legacy_scripts/*.jpg
+legacy_scripts/*.png
+legacy_scripts/*.vtt
+legacy_scripts/*.ass
+legacy_scripts/*.tflite
+
+# ==========================================================
+# Python / Node / OS / Editor Artifacts
+# ==========================================================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+pyrefly.toml

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediaGrabber Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="mgp-popup-container">
+    <!-- Header -->
+    <header class="mgp-header">
+      <div class="mgp-brand">
+        <img src="icons/icon48.png" alt="Logo" class="mgp-logo">
+        <div>
+          <h1 class="mgp-title">MediaGrabber Pro</h1>
+          <div class="mgp-status-pill" id="server-status-pill">
+            <span class="status-dot offline"></span>
+            <span id="server-status-text">Checking Server...</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <button class="mgp-mini-btn mgp-btn-studio" id="btn-open-studio" title="Open Social Media Publisher & Scheduler Studio" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-weight: 600; padding: 5px 9px; border-radius: 6px; border: none; cursor: pointer; font-size: 11px; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(99,102,241,0.3);">🚀 Studio</button>
+        <button class="mgp-icon-btn" id="btn-open-settings" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Quick Download Box -->
+    <section class="mgp-card">
+      <div class="mgp-input-group">
+        <input type="text" id="input-url" placeholder="Paste YouTube or Facebook video/playlist link..." autocomplete="off">
+        <button id="btn-paste" class="mgp-mini-btn" title="Paste from clipboard">📋</button>
+      </div>
+
+      <div class="mgp-controls-row">
+        <select id="select-quality">
+          <option value="best">🌟 Max Quality (Best Video + Audio)</option>
+          <option value="1080p">1080p Full HD</option>
+          <option value="720p">720p HD (Faster)</option>
+          <option value="audio_only">🎵 Audio Only (MP3)</option>
+        </select>
+        <button id="btn-start-download" class="mgp-btn-primary">⬇️ Download</button>
+      </div>
+
+      <!-- Playlist / Batch Detected Banner -->
+      <div id="mgp-playlist-detected-banner" class="mgp-playlist-detected-banner" style="display: none;">
+        <span class="mgp-pl-icon">🎬</span>
+        <span class="mgp-pl-text">Playlist / Batch detected</span>
+        <button id="btn-open-batch-modal" class="mgp-btn-batch" title="Select and download all videos in this playlist">📋 Download Playlist</button>
+      </div>
+
+      <!-- In-Popup Playlist Batch Modal -->
+      <div id="mgp-playlist-picker-modal" class="mgp-folder-modal" style="display: none;">
+        <div class="mgp-folder-modal-header">
+          <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+            <span style="font-size:13px;">🎬</span>
+            <span id="batch-playlist-title" style="font-weight: 700; font-size: 11.5px; color: #f8fafc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:210px;">Loading Playlist...</span>
+          </div>
+          <button id="btn-close-playlist-modal" class="mgp-icon-btn-sm" title="Close">&times;</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding: 5px 8px; background: rgba(30,41,59,0.7); border-radius: 6px; font-size: 11px;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:#cbd5e1;">
+            <input type="checkbox" id="chk-select-all-batch" checked style="accent-color:#38bdf8;">
+            <span>Select All</span>
+          </label>
+          <span id="batch-selected-count-label" style="color:#38bdf8; font-weight:700;">0 selected</span>
+        </div>
+
+        <div class="mgp-folder-items-container" id="batch-playlist-items-list" style="max-height: 190px; overflow-y: auto; display:flex; flex-direction:column; gap:4px;">
+          <div style="padding:10px;text-align:center;color:#64748b;font-size:11px;">Fetching playlist items...</div>
+        </div>
+
+        <div class="mgp-folder-actions-row">
+          <button id="btn-start-batch-download" class="mgp-btn-primary" style="width:100%;">⬇️ Start Batch Download</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Pane (Collapsible, includes Folder Explorer) -->
+    <section class="mgp-card mgp-settings-pane" id="settings-pane" style="display: none;">
+      <h3 class="mgp-section-title">⚙️ Download Settings</h3>
+
+      <div class="mgp-folder-header" style="margin-top: 4px;">
+        <span class="mgp-folder-label">📁 Save Videos To:</span>
+        <button id="btn-browse-folder" class="mgp-mini-btn mgp-btn-browse" title="Browse folders on your computer">📁 Browse Folders</button>
+      </div>
+      <div class="mgp-folder-input-row">
+        <input type="text" id="display-download-dir" placeholder="Enter path e.g. D:\Videos" value="C:\Users\rajan\Downloads\Automation">
+        <button id="btn-save-folder" class="mgp-mini-btn mgp-btn-save-folder" title="Save this folder">💾 Save</button>
+      </div>
+
+      <!-- In-Popup Visual Folder Explorer Drawer -->
+      <div id="mgp-folder-picker-modal" class="mgp-folder-modal" style="display: none;">
+        <div class="mgp-folder-modal-header">
+          <span style="font-weight: 700; font-size: 11.5px; color: #f8fafc;">📁 Visual Folder Explorer</span>
+          <button id="btn-close-folder-modal" class="mgp-icon-btn-sm" title="Close">&times;</button>
+        </div>
+        <div class="mgp-shortcuts-row" id="folder-shortcuts-row"></div>
+        <div class="mgp-cur-path-bar" id="folder-current-path-text">Loading folders...</div>
+        <div class="mgp-folder-items-container" id="folder-items-list">
+          <div style="padding:10px;text-align:center;color:#64748b;font-size:11px;">Scanning folders...</div>
+        </div>
+        <div class="mgp-folder-actions-row">
+          <button id="btn-folder-go-up" class="mgp-mini-btn" title="Go up to parent folder">⬆️ Up</button>
+          <button id="btn-confirm-choose-folder" class="mgp-btn-primary mgp-btn-confirm-folder">✅ Select This Folder</button>
+        </div>
+      </div>
+
+      <input type="hidden" id="cfg-download-dir" value="C:\Users\rajan\Downloads\Automation">
+      <div class="mgp-setting-field" style="margin-top: 6px;">
+        <label for="cfg-cookies">Browser Cookies for Facebook / Private:</label>
+        <select id="cfg-cookies">
+          <option value="none">None (Default)</option>
+          <option value="chrome">Google Chrome</option>
+          <option value="edge">Microsoft Edge</option>
+        </select>
+      </div>
+      <button id="btn-save-settings" class="mgp-mini-btn mgp-btn-save">Save Settings</button>
+    </section>
+
+    <!-- Active Tasks / Queue & Downloaded Tabs -->
+    <section class="mgp-card mgp-queue-section">
+      <div class="mgp-queue-header">
+        <div class="mgp-tabs-row">
+          <button id="tab-btn-queue" class="mgp-tab-btn active">⏳ Queue <span id="queue-count-badge"></span></button>
+          <button id="tab-btn-downloaded" class="mgp-tab-btn">✅ Downloaded <span id="downloaded-count-badge"></span></button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-copy-logs" class="mgp-text-btn" title="Copy diagnostic logs">📋 Logs</button>
+          <button id="btn-clear-completed" class="mgp-text-btn">Clear Done</button>
+        </div>
+      </div>
+
+      <!-- Queue Tab Panel -->
+      <div id="panel-queue">
+        <div id="mgp-bulk-queue-actions" class="mgp-bulk-queue-bar" style="display: none;">
+          <button id="btn-pause-all" class="mgp-q-action-btn pause" title="Pause all active & queued downloads">⏸ Pause All</button>
+          <button id="btn-resume-all" class="mgp-q-action-btn resume" title="Resume all paused/cancelled downloads">▶ Resume All</button>
+          <button id="btn-cancel-all" class="mgp-q-action-btn cancel" title="Stop & cancel all downloads">⛔ Cancel All</button>
+          <button id="btn-delete-all" class="mgp-q-action-btn delete" title="Cancel & delete all tasks from queue">🗑 Delete All</button>
+        </div>
+        <div class="mgp-queue-list" id="queue-list">
+          <div class="mgp-empty-state">No active downloads</div>
+        </div>
+      </div>
+
+      <!-- Downloaded Tab Panel -->
+      <div id="panel-downloaded" style="display: none;">
+        <div class="mgp-queue-list" id="downloaded-list">
+          <div class="mgp-empty-state">Loading downloaded videos...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline Help Banner -->
+    <div id="offline-banner" class="mgp-offline-banner" style="display: none;">
+      <span>⚠️ Local server is offline! Run <code>install_autostart.bat</code> to keep it running automatically.</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

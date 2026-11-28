@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaStudio Pro - Unified Social Publisher & Scheduler</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="studio-body">
+  <div class="studio-app">
+    <!-- Top Navigation Bar -->
+    <header class="studio-navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">🎬</div>
+        <div>
+          <h1 class="brand-title">MediaStudio Pro</h1>
+          <div class="brand-subtitle">
+            <span class="live-dot"></span>
+            <span id="server-status-pill">Engine Online • Port 8765</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="tab-composer">
+          <span>📝 Composer</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-queue">
+          <span>📅 Schedule & Queue</span>
+          <span class="tab-badge" id="queue-count-badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-downloads">
+          <span>📥 Downloaded Clips</span>
+          <span class="tab-badge" id="downloads-count-badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-channels">
+          <span>⚙️ Channels & APIs</span>
+        </button>
+      </nav>
+
+      <!-- Connected Platform Badges -->
+      <div class="nav-platforms" id="nav-platforms-bar">
+        <div class="platform-chip yt" id="nav-yt-status" title="YouTube Channel">
+          <span class="p-icon">🔴</span>
+          <span class="p-name" id="nav-yt-name">YouTube: Checking...</span>
+        </div>
+        <div class="platform-chip fb" id="nav-fb-status" title="Facebook Page">
+          <span class="p-icon">🔵</span>
+          <span class="p-name" id="nav-fb-name">Facebook: Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Stage -->
+    <main class="studio-main">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: COMPOSER (CREATE / EDIT) -->
+      <!-- ========================================================= -->
+      <section class="tab-view active" id="tab-composer">
+        <div class="composer-grid">
+          
+          <!-- Left Column: Video & Thumbnail Stage -->
+          <div class="composer-media-stage">
+            <div class="stage-card">
+              <div class="stage-card-header">
+                <h3>📹 Media & Visuals</h3>
+                <button class="btn-text-sm" id="btn-import-from-dl">⚡ Import Download</button>
+              </div>
+
+              <!-- Video Drop / Selector Area -->
+              <div class="video-preview-box" id="video-dropzone">
+                <video id="composer-video-player" controls style="display: none;"></video>
+                <div class="dropzone-empty" id="dropzone-empty-state">
+                  <div class="empty-icon">📁</div>
+                  <div class="empty-title">Select or Drop Video Here</div>
+                  <div class="empty-sub">MP4, MKV, MOV, WebM • Up to 4K</div>
+                  <div class="dropzone-actions">
+                    <label class="btn-sm btn-browse-file">
+                      Browse Computer
+                      <input type="file" id="input-video-file" accept="video/mp4,video/mkv,video/webm,video/quicktime" style="display: none;">
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selected Video Path Display -->
+              <div class="media-path-row" id="media-path-row" style="display: none;">
+                <span class="path-badge">FILE:</span>
+                <span class="path-val" id="selected-video-filename">No video selected</span>
+                <button class="btn-clear-media" id="btn-clear-selected-video" title="Remove video">&times;</button>
+              </div>
+
+              <!-- Thumbnail Section -->
+              <div class="thumbnail-stage">
+                <div class="thumb-header">
+                  <span class="thumb-title">🖼️ Thumbnail</span>
+                  <div class="thumb-actions">
+                    <button class="btn-xs" id="btn-snap-frame" title="Capture current video frame">📸 Snap Frame</button>
+                    <label class="btn-xs btn-file-label">
+                      Upload Image
+                      <input type="file" id="input-thumb-file" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                    </label>
+                  </div>
+                </div>
+                <div class="thumb-preview-box" id="thumb-preview-box">
+                  <img id="thumb-preview-img" src="" alt="Thumbnail preview" style="display: none;">
+                  <div class="thumb-empty" id="thumb-empty-state">Auto-extracted or custom thumbnail</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Metadata, Platforms, Scheduling -->
+          <div class="composer-meta-stage">
+            <div class="stage-card">
+              <div class="stage-card-header">
+                <h3 id="composer-mode-title">🚀 Create New Post</h3>
+                <span class="editing-badge" id="editing-indicator" style="display: none;">Editing Post</span>
+              </div>
+
+              <!-- Target Platform Checkboxes -->
+              <div class="platform-selector-group">
+                <label class="platform-checkbox yt">
+                  <input type="checkbox" id="chk-platform-yt" checked>
+                  <span class="chk-box"></span>
+                  <span class="chk-label">🔴 YouTube (Shorts / Video)</span>
+                </label>
+                <label class="platform-checkbox fb">
+                  <input type="checkbox" id="chk-platform-fb" checked>
+                  <span class="chk-box"></span>
+                  <span class="chk-label">🔵 Facebook Page Reel</span>
+                </label>
+              </div>
+
+              <!-- Title Input with Char Counter -->
+              <div class="input-block">
+                <div class="input-header">
+                  <label for="post-title">Video Title / Hook:</label>
+                  <span class="char-counter" id="title-char-counter">0 / 100</span>
+                </div>
+                <input type="text" id="post-title" placeholder="Enter engaging title or question (Hook)..." autocomplete="off">
+              </div>
+
+              <!-- Description & Hashtag Cloud -->
+              <div class="input-block">
+                <div class="input-header">
+                  <label for="post-description">Caption & Description:</label>
+                  <span class="input-hint">Include your main story & call to action</span>
+                </div>
+                <textarea id="post-description" rows="5" placeholder="Enter full description, links, and hashtags..."></textarea>
+                
+                <!-- Quick Hashtag Pills -->
+                <div class="hashtag-pills-bar">
+                  <span class="pills-label">Quick #Tags:</span>
+                  <button type="button" class="tag-pill" data-tag="#shorts">#shorts</button>
+                  <button type="button" class="tag-pill" data-tag="#reels">#reels</button>
+                  <button type="button" class="tag-pill" data-tag="#viral">#viral</button>
+                  <button type="button" class="tag-pill" data-tag="#trending">#trending</button>
+                  <button type="button" class="tag-pill" data-tag="#hindumythology">#hindumythology</button>
+                  <button type="button" class="tag-pill" data-tag="#sanatandharma">#sanatandharma</button>
+                  <button type="button" class="tag-pill" data-tag="#bhajan">#bhajan</button>
+                  <button type="button" class="tag-pill" data-tag="#clips">#clips</button>
+                </div>
+              </div>
+
+              <!-- Keyword Tags (Chip Input) -->
+              <div class="input-block">
+                <div class="input-header">
+                  <label for="input-tag-chip">SEO Tags (YouTube search keywords):</label>
+                </div>
+                <div class="tags-chip-container" id="tags-chip-container">
+                  <input type="text" id="input-tag-chip" placeholder="Type tag and press Enter or comma...">
+                </div>
+              </div>
+
+              <!-- Scheduling & Timing Controls -->
+              <div class="schedule-block">
+                <div class="schedule-mode-toggle">
+                  <label class="radio-label">
+                    <input type="radio" name="publish-mode" value="instant" id="mode-instant">
+                    <span>⚡ Publish Now</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="publish-mode" value="scheduled" id="mode-scheduled" checked>
+                    <span>📅 Schedule Date & Time</span>
+                  </label>
+                </div>
+
+                <div class="datetime-picker-row" id="datetime-picker-row">
+                  <div class="dt-field">
+                    <label for="sched-date">Date:</label>
+                    <input type="date" id="sched-date">
+                  </div>
+                  <div class="dt-field">
+                    <label for="sched-time">Time:</label>
+                    <input type="time" id="sched-time">
+                  </div>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="quick-presets-row" id="quick-presets-row">
+                  <button type="button" class="btn-preset" data-preset="today-6pm">Today 6:00 PM</button>
+                  <button type="button" class="btn-preset" data-preset="tomorrow-9am">Tomorrow 9:00 AM</button>
+                  <button type="button" class="btn-preset" data-preset="tomorrow-6pm">Tomorrow 6:00 PM</button>
+                </div>
+              </div>
+
+              <!-- Bottom Actions Bar -->
+              <div class="composer-actions-bar">
+                <button type="button" class="btn-secondary" id="btn-save-draft">💾 Save Draft</button>
+                <button type="button" class="btn-text-sm" id="btn-reset-composer">🔄 Clear</button>
+                <button type="button" class="btn-primary" id="btn-submit-post">🚀 Schedule & Queue Post</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: SCHEDULE & QUEUE (READ / UPDATE / DELETE) -->
+      <!-- ========================================================= -->
+      <section class="tab-view" id="tab-queue">
+        <div class="queue-container">
+          <!-- Filter & Action Bar -->
+          <div class="queue-toolbar">
+            <div class="filter-pills" id="queue-filter-pills">
+              <button class="filter-pill active" data-filter="all">All Posts</button>
+              <button class="filter-pill" data-filter="scheduled">Scheduled</button>
+              <button class="filter-pill" data-filter="published">Published</button>
+              <button class="filter-pill" data-filter="draft">Drafts</button>
+              <button class="filter-pill" data-filter="failed">Failed</button>
+            </div>
+            <button class="btn-secondary-sm" id="btn-refresh-queue">🔄 Refresh</button>
+          </div>
+
+          <!-- Posts List Grid -->
+          <div class="posts-grid" id="posts-grid">
+            <div class="empty-state-box">Loading scheduled queue...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: DOWNLOADED CLIPS (1-CLICK IMPORT) -->
+      <!-- ========================================================= -->
+      <section class="tab-view" id="tab-downloads">
+        <div class="downloads-container">
+          <div class="downloads-toolbar">
+            <div>
+              <h3 style="margin: 0; font-size: 15px;">📥 MediaGrabber Downloaded Library</h3>
+              <div class="dir-path-sub" id="dl-dir-path-label">Folder: Loading...</div>
+            </div>
+            <button class="btn-secondary-sm" id="btn-refresh-downloads">🔄 Scan Folder</button>
+          </div>
+
+          <div class="downloaded-grid" id="downloaded-videos-grid">
+            <div class="empty-state-box">Scanning for downloaded videos...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: CHANNELS & SETTINGS -->
+      <!-- ========================================================= -->
+      <section class="tab-view" id="tab-channels">
+        <div class="channels-container">
+          <h2 style="font-size: 18px; margin-bottom: 16px;">⚙️ Connected Social Platforms & APIs</h2>
+          <div class="channels-cards-grid">
+            
+            <!-- YouTube Account Card -->
+            <div class="channel-card yt-card">
+              <div class="channel-card-top">
+                <div class="channel-avatar" id="ch-yt-avatar">🔴</div>
+                <div class="channel-info">
+                  <h3 id="ch-yt-title">YouTube Channel</h3>
+                  <div class="channel-meta" id="ch-yt-id">Checking authorization...</div>
+                </div>
+                <span class="status-chip" id="ch-yt-badge">Checking</span>
+              </div>
+              <div class="channel-stats" id="ch-yt-stats">
+                <div class="stat-item">
+                  <span class="stat-num" id="ch-yt-subs">--</span>
+                  <span class="stat-lbl">Subscribers</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num">API v3</span>
+                  <span class="stat-lbl">Upload OAuth</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Facebook Account Card -->
+            <div class="channel-card fb-card">
+              <div class="channel-card-top">
+                <div class="channel-avatar" id="ch-fb-avatar">🔵</div>
+                <div class="channel-info">
+                  <h3 id="ch-fb-title">Facebook Page</h3>
+                  <div class="channel-meta" id="ch-fb-id">Page ID: --</div>
+                </div>
+                <span class="status-chip" id="ch-fb-badge">Checking</span>
+              </div>
+              <div class="channel-stats" id="ch-fb-stats">
+                <div class="stat-item">
+                  <span class="stat-num">Graph v21.0</span>
+                  <span class="stat-lbl">Reels API</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num" id="ch-fb-token-status">Active</span>
+                  <span class="stat-lbl">Token Status</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Toast / Alerts -->
+    <div id="studio-toast" class="studio-toast"></div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaStudio Pro - Unified Publishing Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- ========================================================= -->
+    <!-- LEFT SIDEBAR -->
+    <!-- ========================================================= -->
+    <aside class="app-sidebar">
+      <div>
+        <div class="brand-section">
+          <div class="brand-icon">🎬</div>
+          <div>
+            <div class="brand-title">MediaStudio Pro</div>
+            <div class="brand-sub">Unified Publishing Studio</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <a class="nav-item active" data-page="page-dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" data-page="page-create-post">
+            <span class="nav-icon">✍️</span>
+            <span>Create Post</span>
+          </a>
+          <a class="nav-item" data-page="page-media-library">
+            <span class="nav-icon">🖼️</span>
+            <span>Media Library</span>
+            <span class="badge" id="badge-media-count">0</span>
+          </a>
+          <a class="nav-item" data-page="page-my-posts">
+            <span class="nav-icon">📋</span>
+            <span>My Posts</span>
+            <span class="badge" id="badge-posts-count">0</span>
+          </a>
+          <a class="nav-item" data-page="page-calendar">
+            <span class="nav-icon">📅</span>
+            <span>Schedule & Calendar</span>
+          </a>
+          <a class="nav-item" data-page="page-queue">
+            <span class="nav-icon">⏳</span>
+            <span>Posts Queue</span>
+            <span class="badge" id="badge-queue-count">0</span>
+          </a>
+          <a class="nav-item" data-page="page-downloads">
+            <span class="nav-icon">📥</span>
+            <span>Downloads</span>
+            <span class="badge" id="badge-downloads-count">0</span>
+          </a>
+          <a class="nav-item" data-page="page-analytics">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+          <a class="nav-item" data-page="page-settings">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer (Server Online Indicator) -->
+      <div class="sidebar-footer">
+        <div class="server-status-box" id="sidebar-server-box">
+          <span class="pulse-dot"></span>
+          <div>
+            <div class="server-status-text" id="sidebar-server-text">Server Online</div>
+            <div class="server-port-sub">127.0.0.1:8765</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- MAIN APPLICATION WRAPPER -->
+    <!-- ========================================================= -->
+    <div class="app-main">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="app-topbar">
+        <button class="mobile-menu-btn" id="btn-mobile-menu" title="Menu" aria-label="Open Navigation Menu">☰</button>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="global-search-input" placeholder="Search videos, posts, or schedules..." aria-label="Search videos, posts, or schedules">
+          <span class="search-kbd">Ctrl K</span>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Official YouTube Logo Pill (Logo only + Channel Name) -->
+          <div class="platform-pill connected" id="topbar-yt-pill" title="YouTube Channel: 33J5 Rajan Prasaila Yadav">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#FF0000" style="flex-shrink:0;">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span class="pill-title" id="topbar-yt-text">33J5 Rajan Prasaila Yadav</span>
+            <span class="status-indicator-dot online" id="topbar-yt-dot"></span>
+          </div>
+
+          <!-- Official Facebook Logo Pill (Logo only + Page Name / Status) -->
+          <div class="platform-pill expired" id="topbar-fb-pill" title="Facebook Page: Movie Real (Token Expired)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#1877F2" style="flex-shrink:0;">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span class="pill-title" id="topbar-fb-text">Movie Real (Expired)</span>
+            <span class="status-indicator-dot expired" id="topbar-fb-dot"></span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button class="btn-icon-top" id="btn-top-notifs" title="Notifications">
+            🔔
+            <span class="notif-badge-dot" id="top-notif-dot" style="display: none;"></span>
+          </button>
+
+          <!-- User Avatar Circle -->
+          <div class="user-avatar-circle" id="topbar-user-avatar" title="33J5 Rajan Prasaila Yadav">RY</div>
+
+          <!-- + Create Post Action -->
+          <button class="btn-create-top" id="btn-top-create-post">
+            <span>✨</span> Create New Post
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEWPORT PAGES CONTENT -->
+      <main class="app-content">
+
+        <!-- ======================================================= -->
+        <!-- 1. DASHBOARD (HOME) -->
+        <!-- ======================================================= -->
+        <section class="view-page active" id="page-dashboard">
+          <div class="dash-grid">
+            
+            <!-- Cosmic Hero Banner with YouTube & Facebook -->
+            <div class="hero-cosmic-banner">
+              <div class="hero-left-content">
+                <div class="hero-badge-tag">
+                  <span>⚡</span> Create • Schedule • Publish — Across YouTube & Facebook
+                </div>
+                <h1 class="hero-title">Welcome to MediaStudio Pro</h1>
+                <p class="hero-sub" id="hero-welcome-sub">Your Unified Cross-Platform Publishing Studio for YouTube & Facebook. Manage, schedule, and publish video content directly from your local library.</p>
+                <div class="hero-actions-row">
+                  <button class="btn-primary" onclick="window.navTo('page-create-post')">
+                    <span>✨</span> Create New Post
+                  </button>
+                  <button class="btn-secondary" onclick="window.navTo('page-downloads')">
+                    <span>📥</span> Import from MediaGrabber
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3D Cluster (YouTube, Facebook, Airplane) -->
+              <div class="hero-graphic-cluster">
+                <div class="orbit-icon orbit-yt" title="YouTube">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </div>
+                <div class="orbit-icon orbit-fb" title="Facebook">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <div class="orbit-plane">✈️</div>
+              </div>
+            </div>
+
+            <!-- 4 Top Stat Cards -->
+            <div class="stats-cards-grid">
+              <div class="stat-card">
+                <div class="stat-icon-wrap purple">📹</div>
+                <div>
+                  <div class="stat-number" id="dash-total-posts">0</div>
+                  <div class="stat-label">Total Posts</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap blue">📅</div>
+                <div>
+                  <div class="stat-number" id="dash-scheduled-posts">0</div>
+                  <div class="stat-label">Scheduled</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap green">✅</div>
+                <div>
+                  <div class="stat-number" id="dash-published-posts">0</div>
+                  <div class="stat-label">Published</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap pink">📊</div>
+                <div>
+                  <div class="stat-number" id="dash-total-reach">0</div>
+                  <div class="stat-label">Total Reach</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Quick Actions (Purple, Blue, Green, Orange) -->
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                <span>⚡ Quick Actions</span>
+                <span style="font-size: 12px; color: var(--primary); cursor: pointer;" onclick="window.navTo('page-create-post')">View All →</span>
+              </div>
+              <div class="quick-actions-bar">
+                <div class="qa-card-btn purple" onclick="window.navTo('page-create-post')">
+                  <div class="qa-icon-wrap">✍️</div>
+                  <div class="qa-text-col">
+                    <span class="qa-title">Create New Post</span>
+                    <span class="qa-sub">Draft & Publish</span>
+                  </div>
+                </div>
+                <div class="qa-card-btn blue" onclick="window.navTo('page-downloads')">
+                  <div class="qa-icon-wrap">📥</div>
+                  <div class="qa-text-col">
+                    <span class="qa-title">Import from Downloads</span>
+                    <span class="qa-sub">MediaGrabber Clips</span>
+                  </div>
+                </div>
+                <div class="qa-card-btn green" onclick="window.navTo('page-calendar')">
+                  <div class="qa-icon-wrap">📅</div>
+                  <div class="qa-text-col">
+                    <span class="qa-title">View Calendar</span>
+                    <span class="qa-sub">Monthly Pipeline</span>
+                  </div>
+                </div>
+                <div class="qa-card-btn orange" onclick="window.navTo('page-queue')">
+                  <div class="qa-icon-wrap">⏳</div>
+                  <div class="qa-text-col">
+                    <span class="qa-title">Manage Queue</span>
+                    <span class="qa-sub">Auto-Scheduler</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower Split: Platform Performance Curve & Upcoming Spotlight -->
+            <div class="dash-bottom-split">
+              <!-- Platform Performance Chart -->
+              <div class="chart-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                  <div>
+                    <h3 style="font-size: 15px; font-weight: 700; color: #fff;">Platform Performance (Last 30 Days)</h3>
+                    <div style="font-size: 11.5px; color: var(--text-dim);">Live audience reach curve</div>
+                  </div>
+                  <div style="display: flex; gap: 14px; font-size: 11.5px;">
+                    <span style="color: var(--yt-color); font-weight: 700;">● YouTube</span>
+                    <span style="color: var(--fb-color); font-weight: 700;">● Facebook</span>
+                  </div>
+                </div>
+                <div class="svg-chart-container" id="dash-chart-container" style="height: 180px;"></div>
+              </div>
+
+              <!-- Upcoming Posts Spotlight -->
+              <div class="upcoming-spotlight-card">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <h3 style="font-size: 15px; font-weight: 700; color: #fff;">Upcoming Posts</h3>
+                  <span style="font-size: 12px; color: var(--primary); cursor: pointer;" onclick="window.navTo('page-calendar')">View Calendar →</span>
+                </div>
+                <div id="dash-upcoming-spotlight-container"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 2. CREATE POST -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-create-post">
+          <div class="page-header">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <button class="btn-icon-top" onclick="window.navTo('page-dashboard')" title="Back">←</button>
+              <div>
+                <h2 class="page-title" id="composer-page-title">Create New Post</h2>
+                <div class="page-desc">Plan, schedule, and publish video content to YouTube & Facebook</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn-secondary" id="btn-composer-draft">Save Draft</button>
+              <button type="button" class="btn-primary" id="btn-composer-submit">Schedule & Publish →</button>
+            </div>
+          </div>
+
+          <!-- Wizard Steps Bar -->
+          <div class="create-wizard-header">
+            <div class="wizard-step active"><span class="wizard-num">1</span> Content</div>
+            <span style="color: var(--border-medium);">→</span>
+            <div class="wizard-step active"><span class="wizard-num">2</span> Platforms</div>
+            <span style="color: var(--border-medium);">→</span>
+            <div class="wizard-step active"><span class="wizard-num">3</span> Schedule</div>
+            <span style="color: var(--border-medium);">→</span>
+            <div class="wizard-step"><span class="wizard-num">4</span> Review</div>
+          </div>
+
+          <div class="create-post-grid">
+            <!-- Left: Media Stage -->
+            <div class="card">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 14px;">Upload Media</h3>
+              
+              <div class="dropzone-box" id="composer-dropzone">
+                <div style="font-size: 38px; margin-bottom: 10px; color: var(--primary);">☁️</div>
+                <div style="font-weight: 700; color: #fff; font-size: 14px;">Drag & Drop your video or image here</div>
+                <div style="font-size: 12px; color: var(--text-dim); margin-top: 4px;">Supports MP4, MOV, JPG, PNG up to 2GB</div>
+                <label class="btn-secondary" style="margin-top: 14px; cursor: pointer;">
+                  Browse Files
+                  <input type="file" id="composer-file-input" accept="video/*,image/*" style="display: none;">
+                </label>
+              </div>
+
+              <!-- Shortcut to Import from MediaGrabber -->
+              <div style="margin-top: 12px; padding: 12px 14px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="window.navTo('page-downloads')">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span>📁</span>
+                  <div>
+                    <div style="font-weight: 600; font-size: 12.5px; color: #fff;">Import from MediaGrabber</div>
+                    <div style="font-size: 11px; color: var(--text-dim);">Pick from your downloaded clips</div>
+                  </div>
+                </div>
+                <span style="color: var(--primary); font-size: 14px;">→</span>
+              </div>
+
+              <!-- Video Player Container -->
+              <div class="video-preview-container" id="composer-video-container" style="display: none;">
+                <video id="composer-video-player" controls preload="metadata"></video>
+              </div>
+
+              <!-- 3-Mode Thumbnail Bar -->
+              <div style="margin-top: 16px;">
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px;">Thumbnail Selection</div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                  <img id="composer-thumb-img" style="width: 76px; height: 52px; border-radius: 6px; object-fit: cover; background: #000; display: none;" alt="Thumbnail">
+                  <div id="composer-thumb-empty" style="font-size: 12px; color: var(--text-dim);">No thumbnail chosen</div>
+                </div>
+                <div class="thumb-action-trio">
+                  <label class="btn-thumb-mode" style="cursor: pointer;">
+                    <span>🖼️</span>
+                    <span>Upload Custom</span>
+                    <input type="file" id="composer-thumb-input" accept="image/*" style="display: none;">
+                  </label>
+                  <button type="button" class="btn-thumb-mode" id="btn-composer-snap-frame">
+                    <span>⚡</span>
+                    <span>Auto-Frame</span>
+                  </button>
+                  <button type="button" class="btn-thumb-mode" id="btn-composer-pick-timestamp">
+                    <span>⏱️</span>
+                    <span>Pick Frame</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Post Details -->
+            <div class="card">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 14px;">Post Details</h3>
+
+              <!-- Title -->
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="composer-title" class="form-label">Title *</label>
+                  <span class="form-counter" id="composer-title-counter">0 / 100</span>
+                </div>
+                <input type="text" id="composer-title" class="form-input" placeholder="Enter high-retention title or question..." aria-label="Post title">
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="composer-desc" class="form-label">Description</label>
+                  <span class="form-counter" id="composer-desc-counter">0 / 5000</span>
+                </div>
+                <textarea id="composer-desc" class="form-textarea" rows="4" placeholder="Enter full caption, tags, and description..." aria-label="Post description"></textarea>
+                
+                <div class="hashtag-pills">
+                  <button type="button" class="hashtag-pill" data-tag="#shorts">#shorts</button>
+                  <button type="button" class="hashtag-pill" data-tag="#reels">#reels</button>
+                  <button type="button" class="hashtag-pill" data-tag="#viral">#viral</button>
+                  <button type="button" class="hashtag-pill" data-tag="#trending">#trending</button>
+                  <button type="button" class="hashtag-pill" data-tag="#cinema">#cinema</button>
+                  <button type="button" class="hashtag-pill" data-tag="#bhajan">#bhajan</button>
+                </div>
+              </div>
+
+              <!-- Tags Chips -->
+              <div class="form-group">
+                <label for="composer-tag-input" class="form-label">Tags</label>
+                <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;" id="composer-tags-container">
+                  <input type="text" id="composer-tag-input" placeholder="+ Add Tag" aria-label="Add Tag" style="background: transparent; border: none; outline: none; color: #fff; font-size: 12.5px; flex: 1; min-width: 100px;">
+                </div>
+              </div>
+
+              <!-- Target Platforms: YouTube & Facebook with exact channel/page identification -->
+              <div class="form-group">
+                <label class="form-label">Target Channels & Platforms</label>
+                <div class="platform-toggles-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <label class="platform-toggle-label active" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255, 0, 0, 0.08); border: 1px solid rgba(255, 0, 0, 0.35); border-radius: var(--radius-md); cursor: pointer;">
+                    <input type="checkbox" id="chk-platform-yt" checked aria-label="Publish to YouTube channel 33J5 Rajan Prasaila Yadav" style="accent-color: #ef4444; width: 16px; height: 16px;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#FF0000" style="flex-shrink:0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <div style="overflow: hidden;">
+                      <div style="font-weight: 700; color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="composer-yt-channel-name">33J5 Rajan Prasaila Yadav</div>
+                      <div style="font-size: 11px; color: #a7f3d0;">Connected (Shorts / Video)</div>
+                    </div>
+                  </label>
+                  <label class="platform-toggle-label" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(24, 119, 242, 0.08); border: 1px solid rgba(24, 119, 242, 0.35); border-radius: var(--radius-md); cursor: pointer;">
+                    <input type="checkbox" id="chk-platform-fb" checked aria-label="Publish to Facebook page Movie Real" style="accent-color: #3b82f6; width: 16px; height: 16px;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#1877F2" style="flex-shrink:0;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    <div style="overflow: hidden;">
+                      <div style="font-weight: 700; color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="composer-fb-page-name">Movie Real (Page 1454914534367898)</div>
+                      <div style="font-size: 11px; color: #fca5a5;">Token Expired (Page Reels)</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Publishing Mode & Schedule -->
+              <div class="form-group">
+                <label class="form-label">Publishing Mode</label>
+                <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-top: 6px;">
+                  <div style="display: flex; gap: 20px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                      <input type="radio" name="publish_mode" value="scheduled" id="mode-radio-scheduled" checked>
+                      📅 Schedule for Later
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                      <input type="radio" name="publish_mode" value="instant" id="mode-radio-instant">
+                      ⚡ Publish Immediately
+                    </label>
+                  </div>
+
+                  <div id="composer-schedule-fields" style="margin-top: 12px;">
+                    <div style="display: flex; gap: 12px;">
+                      <div style="flex: 1;">
+                        <label for="sched-date" style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 4px;">Date</label>
+                        <input type="date" id="sched-date" class="form-input" aria-label="Scheduled publishing date">
+                      </div>
+                      <div style="flex: 1;">
+                        <label for="sched-time" style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 4px;">Time</label>
+                        <input type="time" id="sched-time" class="form-input" aria-label="Scheduled publishing time">
+                      </div>
+                    </div>
+                    <div class="presets-row" style="margin-top: 8px; display: flex; gap: 6px;">
+                      <button type="button" class="btn-preset-sm" data-preset="today-6pm">Today 6:00 PM</button>
+                      <button type="button" class="btn-preset-sm" data-preset="tomorrow-9am">Tomorrow 9:00 AM</button>
+                      <button type="button" class="btn-preset-sm" data-preset="tomorrow-6pm">Tomorrow 6:00 PM</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 3. MEDIA LIBRARY -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-media-library">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Media Library</h2>
+              <div class="page-desc">Real videos and thumbnails from your local folders</div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn-secondary" onclick="window.navTo('page-downloads')">⚡ Import from Downloads</button>
+              <label class="btn-primary" style="cursor: pointer;">
+                <span>⬆️</span> Upload Media
+                <input type="file" id="media-library-upload-input" accept="video/*,image/*" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-tabs-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="filter-tab active" data-filter="all">All Media (<span id="lib-count-all">0</span>)</button>
+              <button class="filter-tab" data-filter="videos">Videos (<span id="lib-count-videos">0</span>)</button>
+              <button class="filter-tab" data-filter="images">Images (<span id="lib-count-images">0</span>)</button>
+            </div>
+            <div class="view-toggle-group" data-target="media">
+              <button type="button" class="view-toggle-btn active" data-view="card" title="Card View">⊞ Card</button>
+              <button type="button" class="view-toggle-btn" data-view="list" title="List View">☰ List</button>
+            </div>
+          </div>
+
+          <div class="media-grid-4col" id="media-library-grid"></div>
+          <div class="table-container" id="media-library-table-wrap" style="display: none;">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Preview &amp; Name</th>
+                  <th>Type</th>
+                  <th>Size</th>
+                  <th>Resolution</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="media-library-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 4. MY POSTS -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-my-posts">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">My Posts</h2>
+              <div class="page-desc">View and manage all real posts stored in your local database</div>
+            </div>
+            <button class="btn-primary" onclick="window.navTo('page-create-post')">✨ Create New Post</button>
+          </div>
+
+          <div class="filter-tabs-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="filter-tab active" data-filter="all">All (<span id="posts-tab-all">0</span>)</button>
+              <button class="filter-tab" data-filter="published">Published (<span id="posts-tab-pub">0</span>)</button>
+              <button class="filter-tab" data-filter="scheduled">Scheduled (<span id="posts-tab-sched">0</span>)</button>
+              <button class="filter-tab" data-filter="draft">Drafts (<span id="posts-tab-draft">0</span>)</button>
+            </div>
+            <div class="view-toggle-group" data-target="posts">
+              <button type="button" class="view-toggle-btn" data-view="card" title="Card View">⊞ Card</button>
+              <button type="button" class="view-toggle-btn active" data-view="list" title="List View">☰ List</button>
+            </div>
+          </div>
+
+          <div class="table-container" id="my-posts-table-wrap">
+            <table class="custom-table" id="my-posts-table">
+              <thead>
+                <tr>
+                  <th>Post Details</th>
+                  <th>Platforms</th>
+                  <th>Status</th>
+                  <th>Scheduled / Published</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="my-posts-tbody"></tbody>
+            </table>
+          </div>
+          <div class="media-grid-4col" id="my-posts-card-grid" style="display: none;"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 5. SCHEDULE & CALENDAR -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-calendar">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Publishing Calendar</h2>
+              <div class="page-desc">Visual timeline of all scheduled content</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-primary" onclick="window.navTo('page-create-post')">+ Schedule Post</button>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <div class="calendar-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                <h3 id="cal-month-title" style="font-size: 16px; font-weight: 700; color: #fff;">November 2026</h3>
+                <div style="display: flex; gap: 6px;">
+                  <button class="btn-secondary" id="btn-cal-prev">&lt;</button>
+                  <button class="btn-secondary" id="btn-cal-today">Today</button>
+                  <button class="btn-secondary" id="btn-cal-next">&gt;</button>
+                </div>
+              </div>
+
+              <div class="calendar-grid" id="calendar-days-grid"></div>
+            </div>
+
+            <!-- Scheduled Posts Side Panel -->
+            <div class="card">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;" id="cal-side-header">Scheduled Posts</h3>
+              <div id="cal-scheduled-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 6. POSTS QUEUE -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-queue">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Posts Queue</h2>
+              <div class="page-desc">Live tracker for pending uploads, scheduled jobs, and completed publishes</div>
+            </div>
+            <button class="btn-secondary" id="btn-refresh-queue">🔄 Refresh Queue</button>
+          </div>
+
+          <div class="filter-tabs-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="filter-tab active" data-filter="upcoming">Upcoming (<span id="queue-tab-upcoming">0</span>)</button>
+              <button class="filter-tab" data-filter="processing">Processing (<span id="queue-tab-proc">0</span>)</button>
+              <button class="filter-tab" data-filter="completed">Completed (<span id="queue-tab-done">0</span>)</button>
+              <button class="filter-tab" data-filter="failed">Failed (<span id="queue-tab-fail">0</span>)</button>
+            </div>
+            <div class="view-toggle-group" data-target="queue">
+              <button type="button" class="view-toggle-btn" data-view="card" title="Card View">⊞ Card</button>
+              <button type="button" class="view-toggle-btn active" data-view="list" title="List View">☰ List</button>
+            </div>
+          </div>
+
+          <div class="table-container" id="queue-table-wrap">
+            <table class="custom-table" id="queue-table">
+              <thead>
+                <tr>
+                  <th>Schedule Time</th>
+                  <th>Content</th>
+                  <th>Platforms</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queue-tbody"></tbody>
+            </table>
+          </div>
+          <div class="media-grid-4col" id="queue-card-grid" style="display: none;"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 7. DOWNLOADS -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-downloads">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Downloads</h2>
+              <div class="page-desc" id="downloads-folder-label">Folder: Scanning...</div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <div class="view-toggle-group" data-target="downloads">
+                <button type="button" class="view-toggle-btn" data-view="card" title="Card View">⊞ Card</button>
+                <button type="button" class="view-toggle-btn active" data-view="list" title="List View">☰ List</button>
+              </div>
+              <button class="btn-primary" id="btn-bulk-upload-selected" disabled style="opacity: 0.5;">
+                🚀 Bulk Upload / Schedule (<span id="bulk-selected-count">0</span>)
+              </button>
+              <button class="btn-secondary" id="btn-scan-downloads">🔄 Rescan Folder</button>
+            </div>
+          </div>
+
+          <div class="table-container" id="downloads-table-wrap">
+            <table class="custom-table" id="downloads-table">
+              <thead>
+                <tr>
+                  <th style="width: 36px;">
+                    <input type="checkbox" id="downloads-select-all" style="width: 16px; height: 16px; accent-color: var(--accent-purple); cursor: pointer;">
+                  </th>
+                  <th>Preview, Title &amp; Auto-Metadata</th>
+                  <th>Size</th>
+                  <th>Date Modified</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="downloads-tbody"></tbody>
+            </table>
+          </div>
+          <div class="media-grid-4col" id="downloads-card-grid" style="display: none;"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 8. SETTINGS -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-settings">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Settings</h2>
+              <div class="page-desc">Manage account identity and YouTube / Facebook credentials</div>
+            </div>
+            <button class="btn-primary" id="btn-save-settings">💾 Save Changes</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 240px 1fr; gap: 20px;">
+            <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; height: fit-content;">
+              <button type="button" id="set-tab-account" class="btn-secondary settings-subtab active" style="justify-content: flex-start; text-align: left; background: rgba(139,92,246,0.15); border-color: var(--primary);">👤 Account Details</button>
+              <button type="button" id="set-tab-platforms" class="btn-secondary settings-subtab" style="justify-content: flex-start; text-align: left; background: transparent; border-color: transparent;">🔑 Connected Platforms</button>
+            </div>
+
+            <div class="card">
+              <div id="set-panel-account">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Account &amp; Platforms</h3>
+                <div class="form-group">
+                  <label for="set-acc-name" class="form-label">Display Name</label>
+                  <input type="text" id="set-acc-name" class="form-input" value="Rajan Prasaila Yadav" aria-label="Account display name">
+                </div>
+                <div class="form-group">
+                  <label for="set-acc-email" class="form-label">Email</label>
+                  <input type="email" id="set-acc-email" class="form-input" value="rajan@youtube.com" aria-label="Account email address">
+                </div>
+
+                <!-- Platforms Details: YouTube and Facebook ONLY (IDs hidden for privacy) -->
+                <div style="margin-top: 20px;">
+                  <h4 style="font-size: 13.5px; font-weight: 700; margin-bottom: 10px;">Platform Statuses</h4>
+                  <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between;">
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <div>
+                          <div style="font-weight: 700; color: #fff;" id="set-yt-name">YouTube Channel</div>
+                          <div style="font-size: 11px; color: var(--text-dim);" id="set-yt-id">YouTube Data API v3 • OAuth Connected</div>
+                        </div>
+                      </div>
+                      <span class="status-badge status-published" id="set-yt-badge">Connected</span>
+                    </div>
+
+                    <div style="padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between;">
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <div>
+                          <div style="font-weight: 700; color: #fff;" id="set-fb-name">Facebook Page</div>
+                          <div style="font-size: 11px; color: var(--text-dim);" id="set-fb-id">Facebook Graph API v21.0 • Reels Enabled</div>
+                        </div>
+                      </div>
+                      <span class="status-badge status-failed" id="set-fb-badge">Token Expired</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="set-panel-platforms" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="font-size: 16px; font-weight: 700; margin: 0;">Connected Platforms &amp; APIs</h3>
+                  <button type="button" class="btn-secondary" id="btn-refresh-platforms" style="padding: 6px 12px; font-size: 12px;">🔄 Refresh Status</button>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                      <div>
+                        <div style="font-weight: 700; color: #fff;">33J5 Rajan Prasaila Yadav</div>
+                        <div style="font-size: 11.5px; color: var(--text-dim);">YouTube Data API v3 • Video &amp; Shorts Publishing</div>
+                      </div>
+                    </div>
+                    <span class="status-badge status-published" id="set-plat-yt-badge">Connected</span>
+                  </div>
+
+                  <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                      <div>
+                        <div style="font-weight: 700; color: #fff;">Movie Real</div>
+                        <div style="font-size: 11.5px; color: var(--text-dim);">Facebook Graph API v21.0 • Page Reels Publishing</div>
+                      </div>
+                    </div>
+                    <span class="status-badge status-failed" id="set-plat-fb-badge">Token Expired</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 9. ANALYTICS (REAL YOUTUBE & FACEBOOK METRICS) -->
+        <!-- ======================================================= -->
+        <section class="view-page" id="page-analytics">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Analytics</h2>
+              <div class="page-desc">Real performance metrics calculated from your YouTube channel and posts</div>
+            </div>
+            <div class="filter-tabs-bar" style="border: none; margin: 0; padding: 0;">
+              <button class="filter-tab active" data-period="7D">7D</button>
+              <button class="filter-tab" data-period="30D">30D</button>
+              <button class="filter-tab" data-period="90D">90D</button>
+              <button class="filter-tab" data-period="1Y">1Y</button>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <!-- 4 Stat Cards: 100% Real Database Values -->
+            <div class="stats-cards-grid">
+              <div class="stat-card">
+                <div class="stat-icon-wrap purple">👁️</div>
+                <div>
+                  <div class="stat-number" id="analytics-total-reach">0</div>
+                  <div class="stat-label">Total Reach</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap blue">⏱️</div>
+                <div>
+                  <div class="stat-number" id="analytics-watch-time">0 hrs</div>
+                  <div class="stat-label">Watch Duration</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap pink">❤️</div>
+                <div>
+                  <div class="stat-number" id="analytics-engagement">0%</div>
+                  <div class="stat-label">Publish Rate</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-wrap green">🚀</div>
+                <div>
+                  <div class="stat-number" id="analytics-published-num">0</div>
+                  <div class="stat-label">Published Posts</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual Charts Row -->
+            <div class="analytics-dual-charts">
+              <!-- Left: Views Over Time Glowing Area Curve -->
+              <div class="chart-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                  <div>
+                    <h3 style="font-size: 15px; font-weight: 700; color: #fff;">Reach Over Time</h3>
+                    <div style="font-size: 11.5px; color: var(--text-dim);" id="analytics-accounts-sub">33J5 Rajan Prasaila Yadav • Movie Real</div>
+                  </div>
+                  <div style="display: flex; gap: 14px; font-size: 11.5px; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                      <span style="color: #fff; font-weight: 700;" id="analytics-legend-yt">33J5 Rajan Prasaila Yadav</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                      <span style="color: #fff; font-weight: 700;" id="analytics-legend-fb">Movie Real</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="svg-chart-container" id="analytics-area-chart" style="height: 220px;"></div>
+              </div>
+
+              <!-- Right: Platform Breakdown Donut Chart -->
+              <div class="chart-card">
+                <h3 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px;">Platform Share</h3>
+                <div style="font-size: 11.5px; color: var(--text-dim); margin-bottom: 12px;">Audience breakdown by channel</div>
+                <div class="donut-chart-container" id="analytics-donut-container"></div>
+                <div class="donut-legend-row" style="display: flex; justify-content: center; gap: 20px; margin-top: 14px;">
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span style="color: #fff; font-size: 12px; font-weight: 700;" id="donut-yt-legend">70%</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    <span style="color: #fff; font-size: 12px; font-weight: 700;" id="donut-fb-legend">30%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Content -->
+            <div class="card">
+              <h3 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px;">🔥 Top Performing Content</h3>
+              <div id="analytics-top-content-list" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Global Toast -->
+    <div id="studio-toast" class="studio-toast"></div>
+  </div>
+
+  <!-- Bulk Upload & Auto-Schedule Modal (Root-level so position:fixed anchors to viewport) -->
+  <div id="bulk-upload-modal" style="display: none; position: fixed; inset: 0; background: rgba(5, 7, 15, 0.85); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #101426; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); width: 100%; max-width: 800px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.7);">
+      <div style="padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+        <div>
+          <h3 style="margin: 0; font-size: 16px; color: #fff;">🚀 Bulk Upload &amp; Auto-Schedule (<span id="bulk-modal-count">0</span> Videos)</h3>
+          <div style="font-size: 11.5px; color: var(--text-dim); margin-top: 2px;">All Titles, Descriptions &amp; #Tags are auto-filled from your downloads</div>
+        </div>
+        <button class="btn-secondary" id="btn-close-bulk-modal" style="padding: 6px 12px;">✖ Close</button>
+      </div>
+
+      <div style="padding: 12px 20px; border-bottom: 1px solid var(--border-subtle); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: rgba(255,255,255,0.02); flex-shrink: 0;">
+        <div>
+          <div style="font-size: 11.5px; font-weight: 600; color: var(--text-dim); margin-bottom: 6px;">Target Platforms</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; color: #fff; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); padding: 5px 10px; border-radius: 8px;">
+              <input type="checkbox" id="bulk-plat-youtube" checked style="accent-color: #ef4444; width: 14px; height: 14px;">
+              <span>YouTube (33J5 Rajan Prasaila Yadav)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; color: #fff; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); padding: 5px 10px; border-radius: 8px;">
+              <input type="checkbox" id="bulk-plat-facebook" checked style="accent-color: #3b82f6; width: 14px; height: 14px;">
+              <span>Facebook (Movie Real)</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11.5px; font-weight: 600; color: var(--text-dim); margin-bottom: 6px;">Publishing Schedule</div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="bulk-publish-mode" class="form-select" style="padding: 6px 10px; font-size: 12px; width: auto;">
+              <option value="scheduled">📅 Auto-Schedule Interval</option>
+              <option value="now">⚡ Publish All Immediately</option>
+            </select>
+            <input type="datetime-local" id="bulk-start-time" class="form-input" style="padding: 5px 8px; font-size: 12px; width: auto;">
+            <select id="bulk-interval-mins" class="form-select" style="padding: 6px 10px; font-size: 12px; width: auto;">
+              <option value="30">Every 30 mins</option>
+              <option value="60">Every 1 hour</option>
+              <option value="120" selected>Every 2 hours</option>
+              <option value="240">Every 4 hours</option>
+              <option value="360">Every 6 hours</option>
+              <option value="720">Every 12 hours</option>
+              <option value="1440">Every 1 day</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="bulk-modal-items" style="padding: 14px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px;"></div>
+
+      <div style="padding: 12px 20px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end; gap: 10px; background: #0c1020; flex-shrink: 0;">
+        <button class="btn-secondary" id="btn-cancel-bulk-modal">Cancel</button>
+        <button class="btn-primary" id="btn-submit-bulk-upload">🚀 Publish / Schedule All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Video Preview Player Modal -->
+  <div id="video-preview-modal" style="display: none; position: fixed; inset: 0; background: rgba(5, 7, 15, 0.88); backdrop-filter: blur(10px); z-index: 2100; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #0e1222; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.75);">
+      <!-- Minimal Top Bar -->
+      <div style="padding: 10px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #cbd5e1;">
+          <span>🎬 Preview Player</span>
+          <span id="vp-quality-badge" style="font-size: 11px; color: #38bdf8; background: rgba(56,189,248,0.12); padding: 2px 7px; border-radius: 5px;">Auto</span>
+        </div>
+        <button class="btn-secondary" id="btn-close-video-preview" style="padding: 4px 10px; font-size: 12px;">✖ Close</button>
+      </div>
+
+      <!-- Video Stage -->
+      <div id="vp-stage" style="background: #000; width: 100%; height: 340px; max-height: 48vh; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+        <video id="vp-video" controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.2s ease;"></video>
+      </div>
+
+      <!-- Speed, Quality, Ratio & Subtitles Controls -->
+      <div style="padding: 10px 16px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <span style="font-size: 11px; color: var(--text-dim); margin-right: 3px;">Speed:</span>
+          <button type="button" class="vp-pill active" data-speed="1">1x</button>
+          <button type="button" class="vp-pill" data-speed="1.25">1.25x</button>
+          <button type="button" class="vp-pill" data-speed="1.5">1.5x</button>
+          <button type="button" class="vp-pill" data-speed="1.75">1.75x</button>
+          <button type="button" class="vp-pill" data-speed="2">2x</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <select id="vp-ratio-select" class="form-select" style="padding: 4px 8px; font-size: 11.5px; width: auto;" title="Video Ratio / Zoom">
+            <option value="fit">Fit to Display</option>
+            <option value="fill">Fill / Crop</option>
+            <option value="zoom100">Zoom 100%</option>
+            <option value="zoom125">Zoom 125%</option>
+            <option value="zoom150">Zoom 150%</option>
+          </select>
+          <select id="vp-quality-select" class="form-select" style="padding: 4px 8px; font-size: 11.5px; width: auto;" title="Playback Quality">
+            <option value="auto">Quality: Auto</option>
+            <option value="1080p">1080p HD</option>
+            <option value="720p">720p</option>
+            <option value="480p">480p</option>
+          </select>
+          <button type="button" id="vp-cc-btn" class="vp-pill" title="Toggle Subtitles">CC</button>
+        </div>
+      </div>
+
+      <!-- Publish / Schedule Status & Channel Links (Below Video) -->
+      <div id="vp-status-footer" style="padding: 12px 16px; background: #0b0e1c; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; flex-shrink: 0;">
+        <div id="vp-status-info" style="font-size: 12.5px; color: #e2e8f0;"></div>
+        <div id="vp-channel-links" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop & Bottom Navigation -->
+  <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop"></div>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <button type="button" class="mobile-nav-btn active" data-page="page-dashboard"><span>📊</span><small>Home</small></button>
+    <button type="button" class="mobile-nav-btn" data-page="page-create-post"><span>➕</span><small>Create</small></button>
+    <button type="button" class="mobile-nav-btn" data-page="page-my-posts"><span>📝</span><small>Posts</small></button>
+    <button type="button" class="mobile-nav-btn" data-page="page-downloads"><span>📥</span><small>Downloads</small></button>
+    <button type="button" class="mobile-nav-btn" id="btn-mobile-more"><span>☰</span><small>Menu</small></button>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
